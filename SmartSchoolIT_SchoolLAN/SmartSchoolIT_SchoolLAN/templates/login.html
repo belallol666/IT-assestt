@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}تسجيل الدخول{% endblock %}{% block auth %}
+<form class="auth-card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="logo">✦</div><h1>Smart School IT</h1><p>سجّل الدخول إلى نظام إدارة المدرسة</p>
+<label>اسم المستخدم</label><input name="username" required autocomplete="username">
+<label>كلمة المرور</label><input name="password" type="password" required autocomplete="current-password">
+<button class="primary">تسجيل الدخول</button><small class="hint">لأول تشغيل: admin / ChangeMe123!</small></form>{% endblock %}

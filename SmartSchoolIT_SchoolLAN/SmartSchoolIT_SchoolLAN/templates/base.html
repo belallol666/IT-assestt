@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Smart School IT{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>{% if me %}<div class="shell"><aside class="sidebar"><div class="brand">✦ <span>Smart School<small>IT Management</small></span></div>
+<nav><a href="{{ url_for('dashboard') }}">▦ <span>لوحة التحكم</span></a><a href="{{ url_for('tickets') }}">▤ <span>الدعم الفني</span></a>
+<a href="{{ url_for('devices') }}">▣ <span>الأجهزة</span></a><a href="{{ url_for('remote') }}">⌘ <span>طلبات الوصول عن بُعد</span></a>
+<a href="{{ url_for('chat') }}">◉ <span>المحادثة</span></a>
+{% if me.role in ['admin','technician'] %}<a href="{{ url_for('maintenance') }}">⚒ <span>الصيانة</span></a><a href="{{ url_for('reports') }}">▥ <span>التقارير</span></a>{% endif %}
+{% if me.role=='admin' %}<a href="{{ url_for('users') }}">♙ <span>المستخدمون</span></a>{% endif %}
+<a href="{{ url_for('change_password') }}">⚙ <span>تغيير كلمة المرور</span></a></nav>
+<div class="who"><b>{{ me.full_name }}</b><small>{{ me.role }}</small><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout">تسجيل الخروج</button></form></div></aside>
+<main class="main"><header class="top"><div><small>SMART SCHOOL IT CONTROL CENTER</small><h1>{% block heading %}لوحة التحكم{% endblock %}</h1></div><span class="online">● النظام يعمل</span></header>
+{% with msgs=get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>Smart School IT · نظام إدارة تكنولوجيا المعلومات المدرسي</footer></main></div>
+{% else %}<main class="auth">{% with msgs=get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}{% block auth %}{% endblock %}</main>{% endif %}
+</body></html>

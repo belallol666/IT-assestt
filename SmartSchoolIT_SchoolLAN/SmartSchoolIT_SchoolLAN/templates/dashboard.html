@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="stats"><div class="stat"><span>إجمالي الأجهزة</span><b>{{counts.devices}}</b></div><div class="stat"><span>متصل حسب السجل</span><b>{{counts.online}}</b></div><div class="stat"><span>بلاغات غير محلولة</span><b>{{counts.tickets}}</b></div><div class="stat"><span>طلبات Remote معلقة</span><b>{{counts.pending}}</b></div></section>
+<section class="cols"><article class="panel"><div class="head"><h2>أحدث البلاغات</h2><a href="{{url_for('tickets')}}">عرض الكل</a></div><div class="tablewrap"><table><tr><th>العنوان</th><th>المكان</th><th>الأولوية</th><th>الحالة</th></tr>{% for t in tickets %}<tr><td>{{t.title}}</td><td>{{t.location}}</td><td>{{t.priority}}</td><td>{{t.status}}</td></tr>{% else %}<tr><td colspan="4">لا توجد بلاغات</td></tr>{% endfor %}</table></div></article>
+<article class="panel"><div class="head"><h2>الأجهزة</h2><a href="{{url_for('devices')}}">إدارة الأجهزة</a></div>{% for d in devices %}<div class="item"><b>{{d.name}}</b><span>{{d.location}}</span><em>{{d.status}}</em></div>{% else %}<p>لا توجد أجهزة.</p>{% endfor %}</article></section>
+{% endblock %}
